@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Workspace | Multi-Agent Research Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <style>
+      :root {
+        --bg: #f3efe8;
+        --ink: #0f2f2a;
+        --ink-soft: #31524b;
+        --muted: #6b7f79;
+        --surface: rgba(255, 252, 247, 0.92);
+        --surface-strong: #fffdf8;
+        --surface-deep: #113c35;
+        --surface-deep-2: #0d2d28;
+        --line: rgba(19, 53, 46, 0.12);
+        --line-strong: rgba(19, 53, 46, 0.2);
+        --accent: #176a5b;
+        --accent-soft: #d9ece5;
+        --warning-soft: #fff1d6;
+        --danger-soft: #ffebef;
+        --danger: #9f1239;
+        --shadow: 0 24px 80px rgba(16, 43, 38, 0.12);
+        --shadow-soft: 0 16px 36px rgba(16, 43, 38, 0.08);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 0% 0%, rgba(215, 236, 226, 0.86), transparent 26%),
+          radial-gradient(circle at 100% 0%, rgba(255, 233, 206, 0.7), transparent 20%),
+          linear-gradient(140deg, #f4efe7 0%, #eef4ee 48%, #fbf6ef 100%);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .auth-shell {
+        width: min(1160px, calc(100% - 28px));
+        margin: 28px auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(360px, 420px);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .auth-hero,
+      .auth-card,
+      .dashboard-shell,
+      .panel,
+      .report-shell,
+      .metric-card,
+      .nav-card,
+      .status-strip {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--shadow);
+      }
+
+      .auth-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 34px;
+        display: grid;
+        gap: 28px;
+      }
+
+      .auth-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 14% 16%, rgba(217, 236, 229, 0.95), transparent 24%),
+          radial-gradient(circle at 88% 12%, rgba(255, 236, 211, 0.8), transparent 22%),
+          linear-gradient(155deg, rgba(20, 61, 53, 0.08), transparent 48%);
+        pointer-events: none;
+      }
+
+      .auth-hero > * {
+        position: relative;
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .auth-hero h1 {
+        max-width: 10ch;
+        font-family: Georgia, serif;
+        font-size: clamp(2.8rem, 5vw, 4.8rem);
+        line-height: 0.93;
+      }
+
+      .auth-hero p {
+        max-width: 60ch;
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .auth-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .auth-feature {
+        min-height: 140px;
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(19, 53, 46, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .auth-feature strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+      }
+
+      .auth-feature p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .auth-card {
+        padding: 28px;
+        display: grid;
+        gap: 18px;
+        align-content: start;
+      }
+
+      .auth-card h2 {
+        font-size: 1.8rem;
+      }
+
+      .auth-card p {
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .auth-tabs button,
+      .secondary {
+        border: 1px solid var(--line);
+        background: rgba(242, 247, 244, 0.92);
+        color: var(--ink);
+      }
+
+      .auth-tabs button.active {
+        background: linear-gradient(145deg, #1f7d69, #12473e);
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(18, 71, 62, 0.18);
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        font-size: 0.93rem;
+        font-weight: 700;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="file"],
+      select,
+      textarea {
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(19, 53, 46, 0.14);
+        background: var(--surface-strong);
+        color: var(--ink);
+        padding: 14px 16px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: rgba(23, 106, 91, 0.56);
+        box-shadow: 0 0 0 4px rgba(23, 106, 91, 0.1);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      button {
+        border: none;
+        border-radius: var(--radius-md);
+        padding: 13px 16px;
+        transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .primary {
+        background: linear-gradient(145deg, #1f7d69, #12473e);
+        color: #fff;
+        font-weight: 800;
+        box-shadow: 0 14px 26px rgba(18, 71, 62, 0.2);
+      }
+
+      .dashboard-shell {
+        width: min(1540px, calc(100% - 24px));
+        margin: 12px auto 28px;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 20px;
+        padding: 18px;
+      }
+
+      .nav-rail {
+        display: grid;
+        gap: 16px;
+        align-content: start;
+      }
+
+      .nav-card {
+        padding: 20px;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-brand-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #1c7d69, #103f36);
+        color: #fff;
+        font-weight: 900;
+      }
+
+      .nav-brand h2 {
+        font-size: 1.08rem;
+      }
+
+      .nav-brand p,
+      .nav-copy,
+      .meta-copy,
+      .list-empty,
+      .history-item time,
+      .hint {
+        color: var(--muted);
+      }
+
+      .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: rgba(217, 236, 229, 0.76);
+        color: var(--accent);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .nav-menu {
+        display: grid;
+        gap: 10px;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(19, 53, 46, 0.08);
+        background: rgba(255, 255, 255, 0.62);
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .nav-link strong {
+        font-size: 0.94rem;
+      }
+
+      .nav-link span {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .nav-note {
+        padding: 16px;
+        border-radius: 18px;
+        background: linear-gradient(155deg, var(--surface-deep), var(--surface-deep-2));
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .nav-note p {
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.7;
+      }
+
+      .logout-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .dashboard-main {
+        display: grid;
+        gap: 18px;
+        min-width: 0;
+      }
+
+      .dashboard-header {
+        display: grid;
+        gap: 16px;
+      }
+
+      .header-card {
+        padding: 26px;
+        border-radius: var(--radius-xl);
+        background:
+          radial-gradient(circle at 100% 0%, rgba(255, 234, 212, 0.7), transparent 22%),
+          radial-gradient(circle at 0% 0%, rgba(214, 236, 225, 0.8), transparent 24%),
+          rgba(255, 252, 247, 0.9);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: start;
+        flex-wrap: wrap;
+      }
+
+      .header-copy h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(2.5rem, 4.5vw, 4.6rem);
+        line-height: 0.94;
+        max-width: 10ch;
+        margin: 10px 0 14px;
+      }
+
+      .header-copy p {
+        max-width: 64ch;
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .status-cluster {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .connection-pill,
+      .status-pill,
+      .mini-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(19, 53, 46, 0.12);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--muted);
+      }
+
+      .connection-pill.connected {
+        background: rgba(217, 236, 229, 0.92);
+        color: #145247;
+      }
+
+      .connection-pill.disconnected {
+        background: rgba(255, 235, 239, 0.92);
+        color: #96224c;
+      }
+
+      .mini-badge.connected {
+        background: rgba(217, 236, 229, 0.92);
+        color: #145247;
+        border-color: rgba(20, 82, 71, 0.18);
+      }
+
+      .mini-badge.disconnected {
+        background: rgba(255, 235, 239, 0.92);
+        color: #96224c;
+        border-color: rgba(150, 34, 76, 0.16);
+      }
+
+      .status-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        padding: 18px;
+      }
+
+      .metric-card {
+        padding: 18px;
+        border-radius: 22px;
+        border: 1px solid rgba(19, 53, 46, 0.08);
+        background: rgba(255, 255, 255, 0.74);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .metric-card span {
+        display: block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .metric-card strong {
+        display: block;
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      .metric-card p {
+        color: var(--ink-soft);
+        line-height: 1.65;
+        font-size: 0.94rem;
+      }
+
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: minmax(340px, 390px) minmax(0, 1fr) minmax(300px, 330px);
+        gap: 18px;
+        align-items: start;
+        min-width: 0;
+      }
+
+      .workspace-grid > *,
+      .stack,
+      .panel,
+      .report-shell,
+      .report-card,
+      .list-panel,
+      .list-card,
+      .history-item,
+      .section-card,
+      .trace-card {
+        min-width: 0;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .panel-header,
+      .report-header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        min-width: 0;
+      }
+
+      .panel-header small,
+      .meta-copy,
+      .report-caption,
+      .panel-subcopy {
+        color: var(--muted);
+      }
+
+      .stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .control-card {
+        display: grid;
+        gap: 16px;
+      }
+
+      .quick-queries {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .quick-queries button {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(217, 236, 229, 0.76);
+        color: #155044;
+        border: 1px solid rgba(19, 53, 46, 0.08);
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .report-shell {
+        padding: 22px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .report-meta-grid {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .report-title {
+        font-size: clamp(1.45rem, 2vw, 2rem);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+
+      .report-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+        min-width: 0;
+      }
+
+      .report-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .summary-chip {
+        border-radius: 18px;
+        padding: 14px;
+        border: 1px solid rgba(19, 53, 46, 0.08);
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .summary-chip span {
+        display: block;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .summary-chip strong {
+        font-size: 1.18rem;
+      }
+
+      .report-card,
+      .trace-card,
+      .section-card,
+      .history-item,
+      .list-card {
+        border: 1px solid rgba(19, 53, 46, 0.08);
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 22px;
+      }
+
+      .report-card {
+        padding: 22px;
+      }
+
+      .report-body {
+        margin: 0;
+        white-space: pre-wrap;
+        line-height: 1.82;
+        color: #223d37;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .empty-state {
+        min-height: 360px;
+        display: grid;
+        place-items: center;
+        padding: 26px;
+        border: 1px dashed rgba(19, 53, 46, 0.16);
+        border-radius: 26px;
+        background:
+          linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(245, 250, 247, 0.72));
+      }
+
+      .empty-state-inner {
+        max-width: 36rem;
+        text-align: center;
+      }
+
+      .empty-state h3 {
+        margin-bottom: 8px;
+        font-size: 1.4rem;
+      }
+
+      .empty-state p {
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .empty-callouts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .empty-callout {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(19, 53, 46, 0.08);
+      }
+
+      .sections-panel,
+      .traces-list,
+      .rail-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .section-card,
+      .trace-card,
+      .history-item {
+        padding: 16px;
+      }
+
+      .trace-header {
+        display: grid;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+
+      .trace-card p,
+      .section-card p,
+      .history-item p {
+        margin-top: 10px;
+        line-height: 1.72;
+        color: #355049;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .trace-header span,
+      .history-item strong,
+      .history-item time,
+      .report-caption,
+      .meta-copy,
+      .list-card li,
+      .citation-records li,
+      .section-card h4 {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .list-card a,
+      .citation-records a {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .list-panel {
+        display: grid;
+        gap: 18px;
+      }
+
+      .list-card {
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .list-card ul,
+      .citation-records,
+      .list-card ol {
+        margin: 12px 0 0;
+        padding-left: 20px;
+        line-height: 1.74;
+      }
+
+      .list-card li + li,
+      .citation-records li + li {
+        margin-top: 8px;
+      }
+
+      .history-item {
+        cursor: pointer;
+        transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+        overflow: hidden;
+      }
+
+      .history-item:hover {
+        transform: translateY(-1px);
+        border-color: rgba(23, 106, 91, 0.24);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .history-item.active {
+        border-color: rgba(23, 106, 91, 0.34);
+        background: rgba(217, 236, 229, 0.56);
+      }
+
+      .history-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+
+      .history-item p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+      }
+
+      .mini-badge {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+
+      .error {
+        min-height: 20px;
+        color: var(--danger);
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(19, 53, 46, 0.16), transparent);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 1480px) {
+        .workspace-grid {
+          grid-template-columns: minmax(320px, 370px) minmax(0, 1fr);
+        }
+
+        .list-panel {
+          grid-column: 1 / -1;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .report-summary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 1280px) {
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .list-panel {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .dashboard-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-rail {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .status-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 980px) {
+        .auth-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .header-top,
+        .report-header {
+          flex-direction: column;
+        }
+
+        .status-strip,
+        .report-summary,
+        .empty-callouts,
+        .list-panel,
+        .nav-rail,
+        .auth-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .dashboard-shell,
+        .auth-shell {
+          width: calc(100% - 14px);
+          margin: 12px auto 22px;
+          padding: 0;
+        }
+
+        .dashboard-shell {
+          background: transparent;
+          border: none;
+          box-shadow: none;
+        }
+
+        .nav-card,
+        .panel,
+        .report-shell,
+        .header-card,
+        .status-strip,
+        .auth-card,
+        .auth-hero {
+          padding: 16px;
+          border-radius: 22px;
+        }
+
+        .actions,
+        .report-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="auth-view" class="auth-shell" hidden>
+      <article class="auth-hero">
+        <div>
+          <div class="eyebrow">Enterprise Research Workspace</div>
+          <h1>Secure, grounded reports for serious research work.</h1>
+          <p>
+            Sign in to run multi-agent research workflows, store reports in MongoDB,
+            upload papers into the corpus, and export polished outputs as PDF or DOCX.
+          </p>
+        </div>
+
+        <div class="auth-grid">
+          <div class="auth-feature">
+            <strong>Authenticated Workspace</strong>
+            <p>Each user gets a saved report history, protected query actions, and persistent downloads.</p>
+          </div>
+          <div class="auth-feature">
+            <strong>Grounded Retrieval</strong>
+            <p>Local papers, uploaded files, and live web evidence flow into one research pipeline.</p>
+          </div>
+          <div class="auth-feature">
+            <strong>Trace Visibility</strong>
+            <p>Inspect researcher, analyst, writer, reviewer, and fact-check stages in one place.</p>
+          </div>
+          <div class="auth-feature">
+            <strong>Shareable Outputs</strong>
+            <p>Turn verified runs into downloadable PDF and DOCX documents without leaving the dashboard.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="auth-card">
+        <div>
+          <div class="eyebrow">Access Portal</div>
+          <h2>Login to your dashboard</h2>
+          <p>Use your account to manage uploads, reports, and saved research sessions.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="secondary" type="button" data-auth-target="login">Login</button>
+          <button class="secondary" type="button" data-auth-target="register">Register</button>
+        </div>
+
+        <form id="login-form" data-auth-panel="login">
+          <label>Username<input id="login-username" type="text" required /></label>
+          <label>Password<input id="login-password" type="password" required /></label>
+          <button class="primary" type="submit">Enter Workspace</button>
+          <p id="login-error" class="error"></p>
+        </form>
+
+        <form id="register-form" data-auth-panel="register" hidden>
+          <label>Full Name<input id="register-full-name" type="text" /></label>
+          <label>Username<input id="register-username" type="text" required /></label>
+          <label>Password<input id="register-password" type="password" required /></label>
+          <button class="primary" type="submit">Create Account</button>
+          <p id="register-error" class="error"></p>
+        </form>
+      </article>
+    </section>
+
+    <main id="app-view" class="dashboard-shell" hidden>
+      <aside class="nav-rail">
+        <article class="nav-card">
+          <div class="nav-brand">
+            <div class="nav-brand-mark">MA</div>
+            <div>
+              <h2>Research OS</h2>
+              <p class="nav-copy">Multi-Agent Assistant</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="nav-card">
+          <div class="eyebrow">Navigation</div>
+          <div class="nav-menu" style="margin-top: 14px;">
+            <a class="nav-link" href="/"><strong>Website Home</strong><span>Public landing</span></a>
+            <a class="nav-link" href="#workspace-controls"><strong>Research Controls</strong><span>Query + uploads</span></a>
+            <a class="nav-link" href="#report-studio"><strong>Report Studio</strong><span>Generated output</span></a>
+            <a class="nav-link" href="#intelligence-rail"><strong>Evidence Rail</strong><span>Sources + history</span></a>
+          </div>
+        </article>
+
+        <article class="nav-card">
+          <div class="eyebrow">Account</div>
+          <div class="logout-row" style="margin-top: 14px;">
+            <span class="nav-pill" id="user-badge">User</span>
+            <button id="logout-button" class="secondary" type="button">Logout</button>
+          </div>
+        </article>
+
+        <article class="nav-note">
+          <div class="eyebrow" style="color: rgba(255,255,255,0.68);">Workspace Mode</div>
+          <strong style="display:block; margin-top:10px; font-size:1.15rem;">From evidence to executive-ready reports.</strong>
+          <p>Use the left column to run new work, the center studio to review outputs, and the right rail to inspect sources and saved runs.</p>
+        </article>
+      </aside>
+
+      <section class="dashboard-main">
+        <section class="dashboard-header">
+          <article class="header-card">
+            <div class="header-top">
+              <div class="header-copy">
+                <div class="eyebrow">Research Operations</div>
+                <h1>Professional multi-agent research dashboard.</h1>
+                <p>
+                  Orchestrate grounded report generation, inspect citations and agent traces,
+                  store finished runs in MongoDB, and export deliverables from a single workspace.
+                </p>
+              </div>
+
+              <div class="status-cluster">
+                <div class="connection-pill" id="gemini-status">Checking Gemini...</div>
+                <div class="connection-pill" id="mongo-status">Checking MongoDB...</div>
+                <div class="connection-pill" id="web-search-status">Checking web search...</div>
+                <div class="status-pill" id="top-status">System ready for research runs</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="status-strip">
+            <div class="metric-card">
+              <span>Saved Reports</span>
+              <strong id="saved-count">0</strong>
+              <p>MongoDB-backed report history available in your workspace.</p>
+            </div>
+            <div class="metric-card">
+              <span>Current Citations</span>
+              <strong id="citation-count">0 citations</strong>
+              <p>Evidence references attached to the active report.</p>
+            </div>
+            <div class="metric-card">
+              <span>Agent Traces</span>
+              <strong id="trace-count">0 traces</strong>
+              <p>Inspectable workflow summaries from each agent stage.</p>
+            </div>
+            <div class="metric-card">
+              <span>Grounded Sections</span>
+              <strong id="section-count">0</strong>
+              <p>Section-level report blocks matched against evidence.</p>
+            </div>
+            <div class="metric-card">
+              <span>Live Evidence</span>
+              <strong id="web-count">0</strong>
+              <p>Web results used alongside local documents for grounding.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <div id="workspace-controls" class="stack">
+            <article class="panel control-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Run Research</div>
+                  <h3>Research Controls</h3>
+                  <small>Launch a fresh query against the indexed corpus and web retrieval hooks.</small>
+                </div>
+                <span class="mini-badge">Query</span>
+              </div>
+
+              <form id="query-form">
+                <label>Research Query<textarea id="query">Impact of AI on jobs in India</textarea></label>
+                <label>Report Mode<select id="mode"><option value="short">Short</option><option value="detailed" selected>Detailed</option></select></label>
+
+                <div>
+                  <div class="eyebrow">Prompt Library</div>
+                  <div class="quick-queries" style="margin-top: 12px;">
+                    <button type="button" data-query="Major Ethical Issues in Computing">Ethics</button>
+                    <button type="button" data-query="Future of climate policy and carbon markets">Climate Policy</button>
+                    <button type="button" data-query="Impact of AI on jobs in India">AI Jobs</button>
+                    <button type="button" data-query="How generative AI changes higher education">Education</button>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button id="submit-button" class="primary" type="submit">Generate Report</button>
+                  <button id="clear-button" class="secondary" type="button">Clear Output</button>
+                </div>
+              </form>
+
+              <p id="error" class="error"></p>
+            </article>
+
+            <article class="panel control-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Corpus Management</div>
+                  <h3>Paper Ingestion</h3>
+                  <small>Add domain documents into the local retrieval memory.</small>
+                </div>
+                <span class="mini-badge">Upload</span>
+              </div>
+
+              <form id="upload-form">
+                <label>Upload PDF, TXT, or MD<input id="paper-file" type="file" accept=".pdf,.txt,.md" /></label>
+                <button id="upload-button" class="primary" type="submit">Upload and Index</button>
+              </form>
+
+              <div class="divider"></div>
+              <p id="upload-status" class="panel-subcopy">Uploaded files are added to your local research corpus.</p>
+            </article>
+          </div>
+
+          <div id="report-studio" class="stack">
+            <article class="report-shell">
+              <div class="report-header">
+                <div>
+                  <div class="eyebrow">Report Studio</div>
+                  <h3 id="report-title" class="report-title">Verified Research Output</h3>
+                  <p id="report-query" class="report-caption">No active query yet</p>
+                  <p id="report-meta" class="meta-copy" style="margin-top: 6px;">No report generated yet</p>
+                </div>
+
+                <div class="report-actions">
+                  <span id="report-status-badge" class="mini-badge">Idle</span>
+                  <span id="run-id-badge" class="mini-badge">Run pending</span>
+                  <span id="mode-badge" class="mini-badge">Detailed</span>
+                  <button id="download-pdf" class="secondary" type="button">Download PDF</button>
+                  <button id="download-docx" class="secondary" type="button">Download DOCX</button>
+                </div>
+              </div>
+
+              <div class="report-summary">
+                <div class="summary-chip">
+                  <span>Workspace</span>
+                  <strong>Authenticated</strong>
+                </div>
+                <div class="summary-chip">
+                  <span>Storage</span>
+                  <strong>MongoDB</strong>
+                </div>
+                <div class="summary-chip">
+                  <span>Generation</span>
+                  <strong>Gemini</strong>
+                </div>
+                <div class="summary-chip">
+                  <span>Exports</span>
+                  <strong>PDF + DOCX</strong>
+                </div>
+              </div>
+
+              <section id="empty-state" class="empty-state">
+                <div class="empty-state-inner">
+                  <h3>Workspace ready for a polished research run</h3>
+                  <p>
+                    Start with a new query, upload topic-specific papers, or open a saved report from the history rail.
+                    The report studio will surface grounded sections, traces, and download actions here.
+                  </p>
+                  <div class="empty-callouts">
+                    <div class="empty-callout">
+                      <strong>1. Run</strong>
+                      <p class="hint">Submit a query with short or detailed mode.</p>
+                    </div>
+                    <div class="empty-callout">
+                      <strong>2. Review</strong>
+                      <p class="hint">Inspect sections, evidence, and agent traces.</p>
+                    </div>
+                    <div class="empty-callout">
+                      <strong>3. Export</strong>
+                      <p class="hint">Download the finished report as PDF or DOCX.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="report-section" hidden>
+                <article class="report-card">
+                  <pre id="report-body" class="report-body"></pre>
+                </article>
+
+                <article class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <div class="eyebrow">Evidence Mapping</div>
+                      <h3>Grounded Sections</h3>
+                      <small>Section-level report content matched against retrieved citations.</small>
+                    </div>
+                    <span class="mini-badge" id="section-badge">0 sections</span>
+                  </div>
+                  <div id="sections-panel" class="sections-panel"></div>
+                </article>
+
+                <article class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <div class="eyebrow">Workflow Audit</div>
+                      <h3>Agent Traces</h3>
+                      <small>Inspect the output summaries produced by each stage in the pipeline.</small>
+                    </div>
+                  </div>
+                  <div id="traces-list" class="traces-list"></div>
+                </article>
+              </section>
+            </article>
+          </div>
+
+          <aside id="intelligence-rail" class="list-panel">
+            <article class="list-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Key Takeaways</div>
+                  <h4>Insights</h4>
+                </div>
+                <span class="mini-badge">Analysis</span>
+              </div>
+              <ul id="insights-list"></ul>
+            </article>
+
+            <article class="list-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Sources</div>
+                  <h4>Citations</h4>
+                </div>
+                <span class="mini-badge">Grounding</span>
+              </div>
+              <ul id="citations-list"></ul>
+            </article>
+
+            <article class="list-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Web Retrieval</div>
+                  <h4>Live Results</h4>
+                </div>
+                <span class="mini-badge">External</span>
+              </div>
+              <ul id="web-results-list"></ul>
+            </article>
+
+            <article class="list-card">
+              <div class="panel-header">
+                <div>
+                  <div class="eyebrow">Workspace History</div>
+                  <h4>Saved Reports</h4>
+                </div>
+                <span class="mini-badge">MongoDB</span>
+              </div>
+              <ul id="reports-list" class="rail-list"></ul>
+            </article>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

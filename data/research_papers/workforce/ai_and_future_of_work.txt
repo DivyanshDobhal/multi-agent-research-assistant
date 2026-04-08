@@ -1,0 +1,15 @@
+Title: Artificial Intelligence and the Future of Work
+Authors: Curated local research summary
+Year: 2023
+
+Abstract:
+Workforce research suggests that AI changes tasks more often than it fully eliminates occupations. Adoption tends to automate repetitive work while increasing demand for complementary skills such as judgment, communication, domain expertise, and oversight of intelligent systems.
+
+Key Findings:
+- Task transformation is more common than total job replacement.
+- Productivity gains are unevenly distributed across sectors and worker groups.
+- Mid-career transitions can be difficult without structured reskilling pathways.
+- New roles emerge in AI operations, data stewardship, compliance, and model evaluation.
+
+Implications:
+Labor-market policy should focus on training access, transition support, and measuring both productivity gains and displacement risk.

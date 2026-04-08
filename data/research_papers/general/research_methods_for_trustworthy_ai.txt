@@ -1,0 +1,15 @@
+Title: Research Methods for Trustworthy AI Systems
+Authors: Curated local research summary
+Year: 2024
+
+Abstract:
+Trustworthy AI research emphasizes multidisciplinary evaluation across fairness, safety, privacy, robustness, and governance. Methods that combine technical benchmarks with social-impact analysis produce more realistic deployment assessments.
+
+Key Findings:
+- Benchmark accuracy alone is a weak proxy for real-world trustworthiness.
+- Documentation practices such as model cards and data statements improve accountability.
+- Socio-technical evaluation is necessary in systems that affect rights or access to services.
+- Uncertainty communication is essential when evidence is incomplete or contested.
+
+Implications:
+A strong research workflow should combine retrieval, synthesis, critique, and explicit verification rather than relying on a single generated answer.

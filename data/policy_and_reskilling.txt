@@ -1,0 +1,5 @@
+Public policy can reduce the downside risk of AI-driven disruption through vocational training, employer incentives for reskilling, and stronger collaboration between industry and educational institutions.
+
+Reports on emerging technology transitions commonly recommend measuring both productivity gains and workforce displacement to make employment effects more transparent.
+
+For research assistants and decision-support tools, verified citations and explicit uncertainty markers help reduce hallucination risk and improve user trust.

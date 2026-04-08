@@ -1,0 +1,15 @@
+Title: Explainability, Accountability, and Trust in Automated Systems
+Authors: Curated local research summary
+Year: 2024
+
+Abstract:
+Explainability research emphasizes that users, regulators, and affected communities need different forms of explanation. Technical interpretability methods alone do not guarantee accountability unless institutions also define who is responsible for errors, appeals, and remediation.
+
+Key Findings:
+- Explanations are most useful when they are tailored to the decision context and audience.
+- Accountability depends on documentation, traceability, and the ability to contest outcomes.
+- Opaque systems reduce trust when they shape access to jobs, education, or public services.
+- Trust improves when models are paired with governance standards and meaningful human oversight.
+
+Implications:
+Organizations should combine interpretable workflows with policy safeguards, review procedures, and clear ownership of system failures.

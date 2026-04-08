@@ -1,0 +1,5 @@
+Artificial intelligence adoption in India is expanding across software services, healthcare, education, banking, and logistics. Organizations are using AI to improve productivity, automate repetitive workflows, and support faster decision-making.
+
+The employment impact is mixed. Some repetitive and rules-based tasks are becoming more automated, but demand is increasing for workers in data analysis, AI operations, cloud infrastructure, model governance, cybersecurity, and human-in-the-loop review roles.
+
+Experts often emphasize that reskilling and digital education are critical to making the transition inclusive. Workforce development strategies frequently focus on analytical skills, domain knowledge, AI literacy, and cross-functional collaboration.

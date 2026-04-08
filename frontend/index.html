@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Agent Research Assistant</title>
+    <meta
+      name="description"
+      content="A multi-agent research website for grounded reports, document ingestion, saved workspaces, and export-ready deliverables."
+    />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <style>
+      :root {
+        --bg: #f4efe7;
+        --surface: rgba(255, 252, 247, 0.92);
+        --surface-strong: #fffdf8;
+        --surface-deep: #103d35;
+        --surface-deep-2: #0d2f29;
+        --ink: #11312c;
+        --ink-soft: #3a5952;
+        --muted: #6d817b;
+        --line: rgba(18, 53, 46, 0.12);
+        --line-strong: rgba(18, 53, 46, 0.2);
+        --accent: #176a5b;
+        --accent-soft: #dbece6;
+        --gold-soft: #fff2da;
+        --shadow: 0 26px 80px rgba(16, 43, 38, 0.12);
+        --shadow-soft: 0 18px 36px rgba(16, 43, 38, 0.08);
+        --radius-xl: 30px;
+        --radius-lg: 22px;
+        --radius-md: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 0% 0%, rgba(217, 236, 228, 0.88), transparent 24%),
+          radial-gradient(circle at 100% 0%, rgba(255, 236, 212, 0.72), transparent 20%),
+          linear-gradient(140deg, #f4efe7 0%, #eef4ee 50%, #fbf6ef 100%);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page-shell {
+        width: min(1480px, calc(100% - 28px));
+        margin: 18px auto 28px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .site-header,
+      .hero,
+      .section-card,
+      .preview-card,
+      .cta-banner,
+      .footer-shell {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 12px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 16px 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #1c7d69, #103f36);
+        color: #fff;
+        font-weight: 900;
+      }
+
+      .brand-copy strong {
+        display: block;
+        font-size: 1rem;
+      }
+
+      .brand-copy span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        padding: 10px 14px;
+        border-radius: 999px;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        background: rgba(217, 236, 229, 0.66);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-weight: 800;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(145deg, #1f7d69, #12483e);
+        box-shadow: 0 16px 28px rgba(18, 72, 62, 0.2);
+      }
+
+      .btn-secondary {
+        color: var(--ink);
+        background: rgba(244, 248, 246, 0.9);
+        border-color: var(--line);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 24px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 10% 10%, rgba(216, 236, 227, 0.9), transparent 22%),
+          radial-gradient(circle at 92% 8%, rgba(255, 236, 212, 0.76), transparent 20%),
+          linear-gradient(155deg, rgba(18, 72, 62, 0.06), transparent 50%);
+        pointer-events: none;
+      }
+
+      .hero > * {
+        position: relative;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.76rem;
+        font-weight: 800;
+        color: var(--muted);
+      }
+
+      .hero-copy h1 {
+        margin-top: 14px;
+        max-width: 10ch;
+        font-family: Georgia, serif;
+        font-size: clamp(3rem, 6vw, 5.4rem);
+        line-height: 0.92;
+      }
+
+      .hero-copy p {
+        margin-top: 16px;
+        max-width: 62ch;
+        font-size: 1.04rem;
+        line-height: 1.85;
+        color: var(--ink-soft);
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .hero-proof {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .proof-card {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .proof-card strong {
+        display: block;
+        font-size: 1.3rem;
+        margin-bottom: 6px;
+      }
+
+      .proof-card span {
+        color: var(--ink-soft);
+        font-size: 0.94rem;
+        line-height: 1.6;
+      }
+
+      .hero-panel {
+        display: grid;
+        gap: 14px;
+      }
+
+      .hero-status {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 53, 46, 0.1);
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+
+      .mock-browser {
+        padding: 16px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 252, 249, 0.86));
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .mock-browser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .browser-dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .browser-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(17, 49, 44, 0.18);
+      }
+
+      .browser-address {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(244, 248, 246, 0.9);
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .mock-shell {
+        display: grid;
+        grid-template-columns: 116px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .mock-sidebar,
+      .mock-main,
+      .mini-card,
+      .timeline-card,
+      .feature-card,
+      .use-case-card,
+      .comparison-card,
+      .faq-item {
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      .mock-sidebar {
+        padding: 14px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+
+      .mock-nav-line {
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(23, 106, 91, 0.18), rgba(23, 106, 91, 0.08));
+      }
+
+      .mock-main {
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mock-header {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 10px;
+      }
+
+      .mock-banner {
+        min-height: 112px;
+        border-radius: 18px;
+        background:
+          radial-gradient(circle at 0% 0%, rgba(217, 236, 229, 0.95), transparent 34%),
+          linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(244, 248, 246, 0.88));
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        padding: 16px;
+      }
+
+      .mock-banner strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+
+      .mock-line {
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(17, 49, 44, 0.1);
+        margin-bottom: 8px;
+      }
+
+      .mock-line.short {
+        width: 62%;
+      }
+
+      .mock-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .mini-card {
+        padding: 12px;
+        min-height: 88px;
+      }
+
+      .mini-card strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+
+      .section-grid,
+      .how-grid,
+      .feature-grid,
+      .use-cases-grid,
+      .comparison-grid,
+      .faq-grid,
+      .footer-grid,
+      .showcase-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .section-card {
+        padding: 28px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin-top: 8px;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        line-height: 1;
+      }
+
+      .section-head p {
+        max-width: 62ch;
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .feature-card {
+        padding: 18px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .icon-chip {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, rgba(23, 106, 91, 0.16), rgba(23, 106, 91, 0.08));
+        color: var(--accent);
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+
+      .feature-card h3,
+      .use-case-card h3,
+      .comparison-card h3 {
+        margin-bottom: 10px;
+        font-size: 1.08rem;
+      }
+
+      .feature-card p,
+      .use-case-card p,
+      .comparison-card p,
+      .timeline-card p {
+        color: var(--ink-soft);
+        line-height: 1.75;
+      }
+
+      .how-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .timeline-card {
+        padding: 18px;
+        position: relative;
+      }
+
+      .timeline-index {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #1c7d69, #103f36);
+        color: #fff;
+        font-weight: 900;
+        margin-bottom: 14px;
+      }
+
+      .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .comparison-card {
+        padding: 22px;
+      }
+
+      .comparison-card.highlight {
+        background: linear-gradient(155deg, rgba(217, 236, 229, 0.62), rgba(255, 255, 255, 0.82));
+        border-color: rgba(23, 106, 91, 0.18);
+      }
+
+      .comparison-card ul,
+      .faq-item summary,
+      .footer-links,
+      .footer-meta {
+        padding: 0;
+        margin: 0;
+      }
+
+      .comparison-card ul {
+        padding-left: 20px;
+        line-height: 1.8;
+        color: var(--ink-soft);
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .preview-card {
+        padding: 20px;
+      }
+
+      .showcase-stack {
+        display: grid;
+        gap: 18px;
+      }
+
+      .preview-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .preview-title h3 {
+        font-size: 1.16rem;
+      }
+
+      .preview-chip {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(217, 236, 229, 0.76);
+        color: var(--accent);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .report-preview {
+        display: grid;
+        gap: 12px;
+      }
+
+      .report-block {
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(18, 53, 46, 0.08);
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .report-block strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .use-cases-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .use-case-card {
+        padding: 20px;
+      }
+
+      .faq-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-item {
+        padding: 18px;
+      }
+
+      details {
+        cursor: pointer;
+      }
+
+      summary {
+        list-style: none;
+        font-weight: 800;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item p {
+        margin-top: 12px;
+        color: var(--ink-soft);
+        line-height: 1.8;
+      }
+
+      .cta-banner {
+        padding: 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        background:
+          radial-gradient(circle at 0% 0%, rgba(217, 236, 229, 0.88), transparent 24%),
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(245, 250, 247, 0.9));
+      }
+
+      .cta-banner h2 {
+        font-size: clamp(1.8rem, 3vw, 3rem);
+        line-height: 1;
+        max-width: 14ch;
+      }
+
+      .cta-banner p {
+        margin-top: 10px;
+        max-width: 42rem;
+        color: var(--ink-soft);
+        line-height: 1.8;
+      }
+
+      .footer-shell {
+        padding: 26px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.1fr 0.8fr 0.8fr 0.9fr;
+      }
+
+      .footer-brand p,
+      .footer-block p {
+        margin-top: 12px;
+        color: var(--ink-soft);
+        line-height: 1.8;
+      }
+
+      .footer-block h4 {
+        margin-bottom: 12px;
+      }
+
+      .footer-links,
+      .footer-meta {
+        list-style: none;
+      }
+
+      .footer-links li + li,
+      .footer-meta li + li {
+        margin-top: 10px;
+      }
+
+      .footer-links a {
+        color: var(--ink-soft);
+      }
+
+      .footer-bottom {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        color: var(--muted);
+      }
+
+      @media (max-width: 1280px) {
+        .feature-grid,
+        .use-cases-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .how-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .showcase-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 1020px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-proof,
+        .comparison-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .site-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .nav-links,
+        .header-actions {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page-shell {
+          width: calc(100% - 14px);
+          margin: 10px auto 18px;
+        }
+
+        .site-header,
+        .hero,
+        .section-card,
+        .preview-card,
+        .cta-banner,
+        .footer-shell {
+          padding: 18px;
+          border-radius: 24px;
+        }
+
+        .feature-grid,
+        .use-cases-grid,
+        .how-grid,
+        .mock-grid,
+        .mock-header {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions,
+        .header-actions,
+        .nav-links {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .mock-shell {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" id="home">
+        <a class="brand" href="#home">
+          <div class="brand-mark">MA</div>
+          <div class="brand-copy">
+            <strong>Multi-Agent Research Assistant</strong>
+            <span>Grounded research website + app workspace</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#use-cases">Use Cases</a>
+          <a href="/login">Login</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-secondary" href="/login">Login</a>
+          <a class="btn btn-primary" href="/app">Open App</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Full Stack Research Website</div>
+          <h1>Turn questions into grounded reports with an expert team of AI agents.</h1>
+          <p>
+            Multi-Agent Research Assistant combines document ingestion, live evidence retrieval,
+            report generation, saved workspaces, and export-ready outputs in one professional web experience.
+            The public site explains the product. The app handles the work.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/app">Launch Research Workspace</a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-card">
+              <strong>5 agents</strong>
+              <span>Researcher, analyst, writer, reviewer, and fact-checker working together.</span>
+            </div>
+            <div class="proof-card">
+              <strong>MongoDB</strong>
+              <span>Persist users, saved runs, and export-ready deliverables.</span>
+            </div>
+            <div class="proof-card">
+              <strong>PDF + DOCX</strong>
+              <span>Download polished research output directly from the app.</span>
+            </div>
+            <div class="proof-card">
+              <strong>Live evidence</strong>
+              <span>Blend local papers with web retrieval for broader grounding.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-status">
+            <span class="pill">Gemini connected</span>
+            <span class="pill">MongoDB ready</span>
+            <span class="pill">Web search enabled</span>
+          </div>
+
+          <div class="mock-browser" aria-label="Dashboard mockup preview">
+            <div class="mock-browser-bar">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-address">multi-agent-research-assistant.app</div>
+            </div>
+
+            <div class="mock-shell">
+              <div class="mock-sidebar">
+                <div class="mock-nav-line" style="width: 76%; height: 18px;"></div>
+                <div class="mock-nav-line"></div>
+                <div class="mock-nav-line" style="width: 82%;"></div>
+                <div class="mock-nav-line" style="width: 68%;"></div>
+                <div class="mock-nav-line" style="width: 88%;"></div>
+              </div>
+
+              <div class="mock-main">
+                <div class="mock-header">
+                  <div class="mock-banner">
+                    <strong>Professional research dashboard</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                  <div class="mock-banner">
+                    <strong>System status</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                </div>
+
+                <div class="mock-grid">
+                  <div class="mini-card">
+                    <strong>Saved reports</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                  <div class="mini-card">
+                    <strong>Citations</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                  <div class="mini-card">
+                    <strong>Agent traces</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                </div>
+
+                <div class="mock-banner" style="min-height: 170px;">
+                  <strong>Verified report preview</strong>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Features</div>
+            <h2>Built like a real research product, not just a single prompt box.</h2>
+          </div>
+          <p>
+            The website introduces the platform clearly, while the app delivers login, uploads,
+            grounded reports, saved history, and export workflows.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-chip">01</div>
+            <h3>Multi-agent orchestration</h3>
+            <p>Specialized agents collaborate through a structured LangGraph workflow instead of relying on a single monolithic model response.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip">02</div>
+            <h3>Grounded retrieval</h3>
+            <p>Local documents, uploaded papers, and web evidence are combined so reports can stay closer to verifiable source material.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip">03</div>
+            <h3>Workspace persistence</h3>
+            <p>MongoDB-backed login, saved runs, and downloadable outputs make the experience feel like a product workspace, not a temporary demo.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-chip">04</div>
+            <h3>Export-ready deliverables</h3>
+            <p>Research outputs can be downloaded as PDF or DOCX for portfolio demos, viva presentations, or stakeholder review.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">How It Works</div>
+            <h2>From question to finished report in five clear stages.</h2>
+          </div>
+          <p>
+            The website explains the workflow simply, while the app exposes the same process through traces,
+            citations, and saved runs.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <article class="timeline-card">
+            <div class="timeline-index">1</div>
+            <h3>Collect</h3>
+            <p>The user submits a query or uploads domain-specific papers into the workspace.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-index">2</div>
+            <h3>Retrieve</h3>
+            <p>The system searches the indexed corpus and optional live web results to gather relevant evidence.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-index">3</div>
+            <h3>Analyze</h3>
+            <p>The analyst agent extracts patterns, risks, and useful findings from the retrieved material.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-index">4</div>
+            <h3>Write</h3>
+            <p>The writer and reviewer convert those insights into a structured, professional research report.</p>
+          </article>
+          <article class="timeline-card">
+            <div class="timeline-index">5</div>
+            <h3>Verify</h3>
+            <p>The fact-check stage and citation mapping improve trust before the report is stored and exported.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why Multi-Agent</div>
+            <h2>More structure, more visibility, and better research discipline.</h2>
+          </div>
+          <p>
+            Multi-agent design helps separate retrieval, reasoning, writing, and review so the final output is easier to inspect and improve.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <h3>Single-model chatbot</h3>
+            <ul>
+              <li>One prompt handles retrieval, reasoning, writing, and verification all at once.</li>
+              <li>Limited visibility into where claims come from or why a report took a given shape.</li>
+              <li>Harder to separate grounding issues from writing issues.</li>
+            </ul>
+          </article>
+          <article class="comparison-card highlight">
+            <h3>Multi-agent research workflow</h3>
+            <ul>
+              <li>Specialized stages make each part of the pipeline easier to understand and improve.</li>
+              <li>Traces, grounded sections, and saved runs create a better demo and evaluation story.</li>
+              <li>The app feels like a professional research system rather than a chat experiment.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Product Preview</div>
+            <h2>Homepage mockups that preview the app before users log in.</h2>
+          </div>
+          <p>
+            These preview panels show the type of workspace someone enters after authentication: a dashboard, a report studio, and an evidence review rail.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="preview-card">
+            <div class="preview-title">
+              <div>
+                <h3>Research workspace mockup</h3>
+                <p style="color: var(--ink-soft); line-height: 1.7;">A website-style preview of the authenticated dashboard experience.</p>
+              </div>
+              <span class="preview-chip">App preview</span>
+            </div>
+
+            <div class="mock-browser">
+              <div class="mock-browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-address">/app</div>
+              </div>
+              <div class="mock-shell">
+                <div class="mock-sidebar">
+                  <div class="mock-nav-line" style="width: 74%; height: 18px;"></div>
+                  <div class="mock-nav-line"></div>
+                  <div class="mock-nav-line" style="width: 78%;"></div>
+                  <div class="mock-nav-line" style="width: 62%;"></div>
+                </div>
+                <div class="mock-main">
+                  <div class="mock-banner">
+                    <strong>Research controls</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                  <div class="mock-grid">
+                    <div class="mini-card"><strong>Saved</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+                    <div class="mini-card"><strong>Sections</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+                    <div class="mini-card"><strong>Traces</strong><div class="mock-line"></div><div class="mock-line short"></div></div>
+                  </div>
+                  <div class="mock-banner" style="min-height: 150px;">
+                    <strong>Report output</strong>
+                    <div class="mock-line"></div>
+                    <div class="mock-line"></div>
+                    <div class="mock-line short"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="showcase-stack">
+            <article class="preview-card">
+              <div class="preview-title">
+                <h3>Report center</h3>
+                <span class="preview-chip">Exports</span>
+              </div>
+              <div class="report-preview">
+                <div class="report-block">
+                  <strong>Verified report</strong>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+                <div class="report-block">
+                  <strong>PDF + DOCX downloads</strong>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="preview-card">
+              <div class="preview-title">
+                <h3>Evidence rail</h3>
+                <span class="preview-chip">Grounding</span>
+              </div>
+              <div class="report-preview">
+                <div class="report-block">
+                  <strong>Citations + web results</strong>
+                  <div class="mock-line"></div>
+                  <div class="mock-line"></div>
+                </div>
+                <div class="report-block">
+                  <strong>Saved run history</strong>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="use-cases" class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Use Cases</div>
+            <h2>Designed for demos, research tasks, and portfolio storytelling.</h2>
+          </div>
+          <p>
+            The public website tells visitors where this platform fits. The app then gives them the operational workspace behind that promise.
+          </p>
+        </div>
+
+        <div class="use-cases-grid">
+          <article class="use-case-card">
+            <h3>Academic research assistant</h3>
+            <p>Upload papers, run topic exploration, and export reports for literature reviews or viva preparation.</p>
+          </article>
+          <article class="use-case-card">
+            <h3>Policy and climate analysis</h3>
+            <p>Compare document evidence, summarize trends, and prepare stakeholder-friendly briefs.</p>
+          </article>
+          <article class="use-case-card">
+            <h3>AI and workforce studies</h3>
+            <p>Track emerging risks, opportunities, and reskilling signals across multiple sources.</p>
+          </article>
+          <article class="use-case-card">
+            <h3>Portfolio-ready product demo</h3>
+            <p>Showcase a complete system with login, storage, retrieval, export, and professional UI structure.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section-card">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>Questions the website should answer quickly.</h2>
+          </div>
+          <p>
+            This section makes the landing page feel complete, informative, and closer to a product website than a one-screen demo.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item">
+            <details>
+              <summary>What makes this different from a normal chatbot?</summary>
+              <p>The system uses multiple specialized agents and grounded retrieval, so the workflow is modular, inspectable, and easier to improve.</p>
+            </details>
+          </article>
+          <article class="faq-item">
+            <details>
+              <summary>Can users upload their own papers?</summary>
+              <p>Yes. The app supports PDF, TXT, and MD ingestion so topic-specific documents can be added into the local research corpus.</p>
+            </details>
+          </article>
+          <article class="faq-item">
+            <details>
+              <summary>Does the app save previous reports?</summary>
+              <p>Yes. Authenticated users get MongoDB-backed saved report history that can be reopened and downloaded later.</p>
+            </details>
+          </article>
+          <article class="faq-item">
+            <details>
+              <summary>Can the final output be shared outside the app?</summary>
+              <p>Yes. Reports can be exported as PDF or DOCX, which makes the system useful for demos, presentations, and documentation workflows.</p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-banner">
+        <div>
+          <div class="eyebrow">Get Started</div>
+          <h2>Explore the website, then step into the app.</h2>
+          <p>
+            Use the landing page to explain the system and the app workspace to demonstrate it live with login, saved runs, uploads, and downloads.
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-secondary" href="/login">Login</a>
+          <a class="btn btn-primary" href="/app">Open Research App</a>
+        </div>
+      </section>
+
+      <footer class="footer-shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="brand">
+              <div class="brand-mark">MA</div>
+              <div class="brand-copy">
+                <strong>Multi-Agent Research Assistant</strong>
+                <span>Website + authenticated app</span>
+              </div>
+            </div>
+            <p>
+              A full-stack research platform that combines multi-agent orchestration, grounded retrieval,
+              MongoDB-backed workspaces, and export-ready outputs in one product experience.
+            </p>
+          </div>
+
+          <div class="footer-block">
+            <h4>Website</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#use-cases">Use Cases</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <h4>App</h4>
+            <ul class="footer-links">
+              <li><a href="/login">Login</a></li>
+              <li><a href="/app">Workspace</a></li>
+              <li><a href="/app#report-studio">Report Studio</a></li>
+              <li><a href="/app#intelligence-rail">Evidence Rail</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-block">
+            <h4>About</h4>
+            <ul class="footer-meta">
+              <li>Stack: FastAPI, Gemini, LangGraph, MongoDB</li>
+              <li>Experience: public website + authenticated app</li>
+              <li>Contact: add your portfolio email before public deployment</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Multi-Agent Research Assistant</span>
+          <span>Built for research demos, portfolios, and viva presentations.</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

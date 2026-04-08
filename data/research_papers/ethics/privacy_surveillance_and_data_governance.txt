@@ -1,0 +1,15 @@
+Title: Privacy, Surveillance, and Data Governance in Modern Computing
+Authors: Curated local research summary
+Year: 2022
+
+Abstract:
+Research on data-intensive computing highlights the tension between personalization and privacy. Organizations increasingly collect behavioral, biometric, and location data to optimize products and automate decisions. Without clear governance, this can expand surveillance and weaken user autonomy.
+
+Key Findings:
+- Consent models are often ineffective when users face opaque data-sharing practices.
+- Data reuse across products and contexts creates secondary privacy risks that users rarely anticipate.
+- Surveillance technologies can produce chilling effects, especially in workplaces, schools, and public spaces.
+- Strong governance combines minimization, access controls, retention limits, and transparent policy communication.
+
+Implications:
+Ethical computing requires privacy by design, stronger user rights, and technical controls that limit unnecessary exposure of sensitive data.

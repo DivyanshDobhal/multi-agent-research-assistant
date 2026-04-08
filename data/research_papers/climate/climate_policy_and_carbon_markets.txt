@@ -1,0 +1,15 @@
+Title: Climate Policy, Carbon Markets, and Decision Support Systems
+Authors: Curated local research summary
+Year: 2023
+
+Abstract:
+Climate-policy research highlights the importance of transparent measurement, reporting, and verification systems for carbon markets and emissions governance. Digital decision-support tools can improve analysis, but poor data quality or opaque assumptions can undermine trust.
+
+Key Findings:
+- Carbon markets depend on credible baselines and transparent accounting practices.
+- Decision-support systems are valuable when they expose assumptions and uncertainty.
+- Policymakers need interpretable evidence when evaluating transition pathways.
+- Multi-source evidence helps avoid narrow or misleading climate conclusions.
+
+Implications:
+Climate analytics systems should prioritize traceability, quality assurance, and clear communication of uncertainty in policy recommendations.

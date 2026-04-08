@@ -1,0 +1,15 @@
+Title: Human Oversight and AI Governance Frameworks
+Authors: Curated local research summary
+Year: 2024
+
+Abstract:
+Governance literature argues that high-impact AI systems need layered control structures rather than ad hoc human review. Effective oversight includes risk classification, approval checkpoints, incident reporting, and post-deployment monitoring.
+
+Key Findings:
+- Human-in-the-loop processes fail when reviewers are overloaded or lack authority to override the system.
+- Governance frameworks work better when technical, legal, and domain experts collaborate before deployment.
+- Risk-based classification helps organizations prioritize oversight for sensitive use cases.
+- Monitoring after launch is essential because models and environments evolve over time.
+
+Implications:
+Ethical AI practice requires institutional governance, not just good model design. Oversight should be operational, measurable, and enforceable.

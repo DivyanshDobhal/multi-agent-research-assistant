@@ -1,0 +1,15 @@
+Title: Algorithmic Bias and Fairness in High-Stakes Decision Systems
+Authors: Curated local research summary
+Year: 2023
+
+Abstract:
+Studies on algorithmic fairness consistently show that bias can emerge from historical data, proxy variables, sampling imbalance, and evaluation metrics that optimize overall accuracy while masking subgroup harms. In domains such as hiring, credit scoring, policing, and healthcare, these systems can reinforce existing inequalities if designers do not test performance across demographic groups.
+
+Key Findings:
+- Fairness is not a single metric; demographic parity, equalized odds, and calibration can conflict with one another.
+- Bias often appears upstream in data collection, labeling, and feature engineering rather than only in the final model.
+- Human review alone is not enough unless reviewers have visibility into model limitations and appeal mechanisms.
+- Continuous audits are more effective than one-time validation because performance can drift after deployment.
+
+Implications:
+Responsible deployment requires transparent evaluation, protected-group testing, documentation of tradeoffs, and escalation paths when outcomes appear discriminatory.

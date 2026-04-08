@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.save
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+data/uploads/
+data/history/query_history.json

@@ -1,0 +1,15 @@
+Title: Sectoral Effects of AI Adoption on Jobs in India
+Authors: Curated local research summary
+Year: 2024
+
+Abstract:
+Research on AI adoption in India points to a mixed employment impact across services, finance, logistics, healthcare, and public administration. Digital infrastructure growth creates opportunities, but gaps in training and uneven adoption may widen regional and skill-based inequality.
+
+Key Findings:
+- Demand is rising for analytical, cloud, cybersecurity, and AI-enabled operations roles.
+- Routine back-office tasks are more exposed to automation pressures.
+- Urban regions with stronger digital ecosystems may benefit sooner than underserved areas.
+- Skill development and vocational alignment are major determinants of long-term employment outcomes.
+
+Implications:
+Inclusive AI growth in India depends on affordable training, institutional support, and strong linkages between industry needs and education systems.

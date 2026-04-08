@@ -1,0 +1,15 @@
+Title: Generative AI in Higher Education: Opportunities and Risks
+Authors: Curated local research summary
+Year: 2024
+
+Abstract:
+Higher-education research frames generative AI as both a productivity tool and a governance challenge. It can support tutoring, drafting, and feedback, but it also raises issues around academic integrity, overreliance, bias, and uneven access.
+
+Key Findings:
+- Students may benefit from rapid feedback and personalized support.
+- Institutions need new policies for disclosure, attribution, and acceptable use.
+- Overreliance can weaken skill development if AI substitutes for critical thinking.
+- Faculty adoption depends on trust, training, and clear assessment redesign.
+
+Implications:
+Responsible use in universities requires pedagogical redesign, transparent norms, and continued emphasis on human judgment and original reasoning.
